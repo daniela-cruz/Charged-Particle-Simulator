@@ -1,18 +1,25 @@
-# C Compiled libraries
+# Native build products
+build/
 *.dll
+*.dylib
 *.so
 *.o
 *.exe
 
-# Python bytecode
+# Python caches and virtual environments
 __pycache__/
 *.py[cod]
-*$py.class
-
-# Environments (if you use virtualenv)
+.pytest_cache/
+.venv/
 venv/
+.env
 .env/
 
-# OS specific files
+# Local editor and OS files
+.idea/
+.vscode/
 .DS_Store
 Thumbs.db
+
+# Optional headless preview
+preview.png
