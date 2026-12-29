@@ -33,6 +33,11 @@ def library_path() -> Path:
 def build_engine() -> Path:
     """Build the engine if missing or older than any C source or header."""
     target = library_path()
+    # A packaged executable ships with a precompiled native engine.
+    if getattr(sys, "frozen", False):
+        if not target.is_file():
+            raise RuntimeError(f"Bundled native library not found: {target}")
+        return target
     newest_dependency = max(path.stat().st_mtime_ns for path in (*SOURCES, *HEADERS))
     if target.exists() and target.stat().st_mtime_ns >= newest_dependency:
         return target

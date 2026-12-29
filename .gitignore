@@ -23,3 +23,7 @@ Thumbs.db
 
 # Optional headless preview
 preview.png
+
+# Application packaging artifacts
+dist/
+Charged-Particle-Simulator.spec
